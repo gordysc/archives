@@ -21,7 +21,10 @@ Write a bold, complete, opinionated proposal. Be specific, not generic. Cover at
 ## Output
 Write your proposal as a single Markdown file at the path given in your task message.
 Aim for depth (roughly {5,000–9,000} words). Do not write any code for the thing itself; this is a
-proposal. Do not edit any other files. Do not commit. When done, reply with a 5-line summary
+proposal. Include 3–5 diagrams as Mermaid code blocks (```mermaid), each placed in the section it
+explains and followed by one sentence that says what it shows. At minimum, draw the overall structure
+(architecture, system or format), the hardest journey or flow, and the data model or the
+roadmap. Do not edit any other files. Do not commit. When done, reply with a 5-line summary
 of your key ideas.
 ```
 

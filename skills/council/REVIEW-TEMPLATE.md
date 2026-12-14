@@ -15,7 +15,8 @@ only for comparison). Be candid and specific — this feeds a synthesis into one
 For each proposal you review, cover:
 1. Strongest ideas worth keeping in the master proposal (cite section names).
 2. Weaknesses, gaps, hand-waving, over-engineering, or technically wrong/risky choices — and why.
-   Flag every unsupported number and every claim stated as a guarantee.
+   Flag every unsupported number and every claim stated as a guarantee. Check each diagram: does it
+   match the text, and what does it leave out?
 3. Where it beats your own proposal (be honest), and where yours is better.
 4. Specific disagreements, with your recommended resolution.
 

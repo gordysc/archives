@@ -25,12 +25,34 @@ Start from [template.html](template.html). It holds the cover, contents, every c
 ## Write
 
 - Tag sources inline with `<span class="src">OPUS</span>` (one per member slug, plus `REVIEW` for an idea that came from a review). A tag means the source proposed or argued for the point, not that the others disagreed.
-- Prefer tables for comparisons, signatures in `<pre><code>`, callouts for the running example, decisions with dissent, and honest limits.
+- Prefer tables for comparisons, signatures in `<pre><code>`, callouts for the running example, decisions with dissent, and honest limits, and figures for anything with shape (see Diagrams).
 - Deliverable prose follows `~/.claude/rules/tech-writing.md` (Simplified Technical English). Technical names stay as they are.
 - Concrete beats complete: one worked example, one real signature, one real number with its condition. Marketing language goes.
+
+## Diagrams
+
+A reader takes in a structure, a flow or a timeline faster from a figure than from prose. Draw one wherever the text describes one.
+
+- **Coverage.** Every body section that describes a structure, a flow, a lifecycle, relationships or time gets at least one figure. Section 0 keeps its process flow. A typical master proposal has 6–10 figures. A section with no figure must be prose by nature, such as principles or open questions.
+- **Pick by content.** Use the component in [template.html](template.html) that fits:
+
+  | The text describes | Use |
+  |---|---|
+  | Layers or components and how they connect | `.diagram` (layers of boxes) |
+  | Ordered steps, a pipeline, a journey | `.flow` |
+  | Levels of maturity, trust or autonomy | `.ladder` |
+  | Calls between components over time, the hardest journey | sequence figure |
+  | Lifecycle of one entity, approval or failure states | state-machine figure |
+  | Entities and their relations | data-model figure |
+  | Phases, milestones, roadmap | timeline figure |
+  | Position against named competitors | quadrant figure |
+
+- **Start from the members.** Members drew Mermaid diagrams in their proposals. Redraw the strongest one as an inline SVG figure in the template's style, and show the design that the synthesis decided, not the one a member proposed. When members drew conflicting diagrams, the figure shows the resolution, and the decision log row names the conflict.
+- **Number and refer.** Every figure has a `<figcaption>` that starts with `<b>Figure n.</b>` and says, in one sentence, what the reader should notice. The text refers to each figure by number before it appears.
+- **Readable.** At most about 8 boxes per figure. Split a bigger one into an overview and a detail. Labels are words from the text, not new terms. Do not use a figure to repeat a table.
 
 ## Layout notes
 
 - Only the contents, sections 0 and 1, the section where the technical body starts, and Appendix A start on a new page (`h1.newpage`). Every other `h1` flows, so section ends do not leave empty pages.
-- Code blocks may break across pages. Cards, callouts, diagrams and table rows do not.
+- Code blocks may break across pages. Cards, callouts, figures, diagrams and table rows do not.
 - A grid of cards taller than half a page leaves gaps: split it into two grids or use a table.

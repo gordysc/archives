@@ -94,6 +94,30 @@ td code { font-size: 7.7pt; }
 .ladder div { flex: 1; padding: 6pt; font-size: 7.6pt; border-radius: 3pt; border: 1px solid var(--rule); }
 .ladder div b { display: block; font-size: 8.4pt; margin-bottom: 2pt; }
 .ladder .l1 { background: #f3f1ec; } .ladder .l2 { background: var(--green-soft); } .ladder .l3 { background: var(--blue-soft); } .ladder .l4 { background: #f7e9e5; }
+/* Figures: hand-written inline SVG. viewBox width 680 maps to the text column, so 11px text prints at about 8pt. */
+.fig { margin: 8pt 0 12pt; break-inside: avoid; border: 1px solid var(--rule); border-radius: 4pt; padding: 8pt 8pt 6pt; background: #fbfaf7; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { font-family: "Noto Sans", Arial, sans-serif; font-size: 7.8pt; color: var(--muted); margin-top: 5pt; line-height: 1.4; }
+.fig figcaption b { color: var(--accent); margin-right: 3pt; }
+.fig text { font-family: "Noto Sans", "Liberation Sans", Arial, sans-serif; font-size: 11px; fill: var(--ink); }
+.fig text.t { font-weight: 700; }
+.fig text.lbl { font-size: 9.5px; fill: var(--muted); }
+.fig text.mid { text-anchor: middle; }
+.fig .node { fill: #fff; stroke: #a89f90; stroke-width: 1.2; }
+.fig .node.core { fill: var(--accent-soft); stroke: var(--accent); }
+.fig .node.data { fill: var(--blue-soft); stroke: var(--blue); }
+.fig .node.client { fill: var(--green-soft); stroke: var(--green); }
+.fig .node.v2 { fill: #f1eaf5; stroke: #5b2d73; }
+.fig .head { fill: #efebe3; stroke: #a89f90; stroke-width: 1.2; }
+.fig .edge { stroke: var(--muted); stroke-width: 1.2; fill: none; marker-end: url(#arr); }
+.fig .edge.ret { stroke-dasharray: 4 3; }
+.fig .edge.plain { marker-end: none; }
+.fig .lane { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3; }
+.fig .axis { stroke: var(--muted); stroke-width: 1.2; }
+.fig .grid { stroke: var(--rule); stroke-width: 1; }
+.fig .dot { fill: #fff; stroke: var(--muted); stroke-width: 1.5; }
+.fig .dot.us { fill: var(--accent); stroke: var(--accent); }
+.fig .ms { fill: var(--accent); }
 .stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
 .stat div { border-top: 3pt solid var(--accent); padding-top: 5pt; font-family: "Noto Sans", Arial, sans-serif; font-size: 8pt; color: var(--muted); }
 .stat b { display: block; font-size: 15pt; color: var(--ink); font-family: "Noto Serif", Georgia, serif; }
@@ -102,6 +126,11 @@ td code { font-size: 7.7pt; }
 </head>
 <body>
 <!-- Replace every {placeholder}. Delete component examples you do not use. -->
+<!-- Shared arrowhead for every .fig .edge. Keep this once, at the top of the body. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#5d5850"/></marker>
+</defs></svg>
 
 <!-- ============================== COVER ============================== -->
 <section class="cover">
@@ -199,6 +228,94 @@ td code { font-size: 7.7pt; }
     <div class="box data"><b>{Box}</b><span>{Detail}</span></div>
   </div>
 </div>
+
+<!-- Figures. Number them in order (Figure 1, 2, ...) and refer to each one in the text.
+     Keep the viewBox width at 680. Set the height to fit. Text in a box: x = box x + 10, and at most ~18 characters per 120px of box width.
+     Labels near the right edge: use text-anchor="end" so they grow left. -->
+
+<!-- Sequence: one request path across components. Lifelines at fixed x; one message per 30px row; returns dashed. -->
+<figure class="fig">
+<svg viewBox="0 0 680 232" role="img" aria-label="{Alt text}">
+  <rect class="node client" x="25" y="8" width="120" height="30" rx="3"/><text class="t mid" x="85" y="27">{Actor}</text>
+  <rect class="node core" x="195" y="8" width="120" height="30" rx="3"/><text class="t mid" x="255" y="27">{Service}</text>
+  <rect class="node" x="365" y="8" width="120" height="30" rx="3"/><text class="t mid" x="425" y="27">{Worker}</text>
+  <rect class="node data" x="535" y="8" width="120" height="30" rx="3"/><text class="t mid" x="595" y="27">{Store}</text>
+  <line class="lane" x1="85" y1="38" x2="85" y2="225"/><line class="lane" x1="255" y1="38" x2="255" y2="225"/>
+  <line class="lane" x1="425" y1="38" x2="425" y2="225"/><line class="lane" x1="595" y1="38" x2="595" y2="225"/>
+  <line class="edge" x1="85" y1="70" x2="253" y2="70"/><text class="lbl mid" x="170" y="64">1 · {request}</text>
+  <line class="edge" x1="255" y1="100" x2="593" y2="100"/><text class="lbl mid" x="425" y="94">2 · {read}</text>
+  <line class="edge ret" x1="595" y1="130" x2="257" y2="130"/><text class="lbl mid" x="425" y="124">3 · {rows}</text>
+  <line class="edge" x1="255" y1="160" x2="423" y2="160"/><text class="lbl mid" x="340" y="154">4 · {enqueue job}</text>
+  <line class="edge ret" x1="255" y1="190" x2="87" y2="190"/><text class="lbl mid" x="170" y="184">5 · {response}</text>
+  <line class="edge" x1="425" y1="215" x2="593" y2="215"/><text class="lbl mid" x="510" y="209">6 · {write result}</text>
+</svg>
+<figcaption><b>Figure {n}.</b> {What the reader should notice, in one sentence.}</figcaption>
+</figure>
+
+<!-- State machine: lifecycle of one entity. Forward edges on the row; back edges curve below. -->
+<figure class="fig">
+<svg viewBox="0 0 680 150" role="img" aria-label="{Alt text}">
+  <rect class="node" x="20" y="35" width="120" height="36" rx="18"/><text class="t mid" x="80" y="58">{Draft}</text>
+  <rect class="node core" x="200" y="35" width="120" height="36" rx="18"/><text class="t mid" x="260" y="58">{In review}</text>
+  <rect class="node" x="380" y="35" width="120" height="36" rx="18"/><text class="t mid" x="440" y="58">{Approved}</text>
+  <rect class="node client" x="560" y="35" width="100" height="36" rx="18"/><text class="t mid" x="610" y="58">{Live}</text>
+  <line class="edge" x1="140" y1="53" x2="198" y2="53"/><text class="lbl mid" x="170" y="45">{submit}</text>
+  <line class="edge" x1="320" y1="53" x2="378" y2="53"/><text class="lbl mid" x="350" y="45">{approve}</text>
+  <line class="edge" x1="500" y1="53" x2="558" y2="53"/><text class="lbl mid" x="530" y="45">{publish}</text>
+  <path class="edge" d="M240,71 C220,125 120,125 85,73"/><text class="lbl mid" x="165" y="135">{changes requested}</text>
+  <path class="edge" d="M610,71 C590,125 470,125 445,73"/><text class="lbl mid" x="528" y="135">{roll back}</text>
+</svg>
+<figcaption><b>Figure {n}.</b> {Caption.}</figcaption>
+</figure>
+
+<!-- Data model: entities with key fields; cardinality labels at each end of a relation. -->
+<figure class="fig">
+<svg viewBox="0 0 680 170" role="img" aria-label="{Alt text}">
+  <rect class="node" x="20" y="10" width="170" height="130" rx="3"/><rect class="head" x="20" y="10" width="170" height="26" rx="3"/>
+  <text class="t" x="30" y="28">{Entity}</text>
+  <text x="30" y="56">{id}</text><text x="30" y="76">{field}</text><text x="30" y="96">{field}</text>
+  <rect class="node core" x="255" y="10" width="170" height="150" rx="3"/><rect class="head" x="255" y="10" width="170" height="26" rx="3"/>
+  <text class="t" x="265" y="28">{Entity}</text>
+  <text x="265" y="56">{id}</text><text x="265" y="76">{entity_id} → {Entity}</text><text x="265" y="96">{field}</text><text x="265" y="116">{field}</text>
+  <rect class="node data" x="490" y="10" width="170" height="110" rx="3"/><rect class="head" x="490" y="10" width="170" height="26" rx="3"/>
+  <text class="t" x="500" y="28">{Entity}</text>
+  <text x="500" y="56">{id}</text><text x="500" y="76">{entity_id} → {Entity}</text><text x="500" y="96">{field}</text>
+  <line class="edge plain" x1="190" y1="72" x2="255" y2="72"/><text class="lbl" x="196" y="66">1</text><text class="lbl" x="243" y="66">N</text>
+  <line class="edge plain" x1="425" y1="72" x2="490" y2="72"/><text class="lbl" x="431" y="66">1</text><text class="lbl" x="478" y="66">N</text>
+</svg>
+<figcaption><b>Figure {n}.</b> {Caption. Say which representation problem the model solves.}</figcaption>
+</figure>
+
+<!-- Timeline: phases as bars in lanes, milestones as diamonds. 137.5px per period from x=110. -->
+<figure class="fig">
+<svg viewBox="0 0 680 140" role="img" aria-label="{Alt text}">
+  <line class="grid" x1="110" y1="20" x2="110" y2="125"/><line class="grid" x1="247" y1="20" x2="247" y2="125"/>
+  <line class="grid" x1="385" y1="20" x2="385" y2="125"/><line class="grid" x1="522" y1="20" x2="522" y2="125"/><line class="grid" x1="660" y1="20" x2="660" y2="125"/>
+  <text class="lbl mid" x="178" y="14">{Q1}</text><text class="lbl mid" x="316" y="14">{Q2}</text><text class="lbl mid" x="453" y="14">{Q3}</text><text class="lbl mid" x="591" y="14">{Q4}</text>
+  <text class="t" x="10" y="45">MVP</text><rect class="node client" x="110" y="30" width="200" height="22" rx="3"/><text x="118" y="45">{scope}</text>
+  <text class="t" x="10" y="77">v1</text><rect class="node data" x="290" y="62" width="230" height="22" rx="3"/><text x="298" y="77">{scope}</text>
+  <text class="t" x="10" y="109">v2</text><rect class="node v2" x="480" y="94" width="180" height="22" rx="3"/><text x="488" y="109">{scope}</text>
+  <path class="ms" d="M310,22 l6,6 l-6,6 l-6,-6 z"/><text class="lbl" x="320" y="32">{milestone}</text>
+</svg>
+<figcaption><b>Figure {n}.</b> {Caption. Name the gate between phases.}</figcaption>
+</figure>
+
+<!-- Quadrant: position against named competitors on the two axes that matter. The accent dot is this proposal. -->
+<figure class="fig">
+<svg viewBox="0 0 680 250" role="img" aria-label="{Alt text}">
+  <rect x="140" y="10" width="400" height="210" fill="#fff" stroke="#d9d3c7"/>
+  <line class="grid" x1="340" y1="10" x2="340" y2="220"/><line class="grid" x1="140" y1="115" x2="540" y2="115"/>
+  <line class="edge" x1="140" y1="220" x2="545" y2="220"/><line class="edge" x1="140" y1="220" x2="140" y2="6"/>
+  <text class="lbl mid" x="340" y="240">{x axis: low → high}</text>
+  <text class="lbl mid" transform="translate(126,115) rotate(-90)">{y axis: low → high}</text>
+  <text class="lbl" x="148" y="26">{quadrant name}</text><text class="lbl" x="532" y="26" text-anchor="end">{quadrant name}</text>
+  <circle class="dot" cx="200" cy="170" r="6"/><text x="212" y="174">{Competitor}</text>
+  <circle class="dot" cx="290" cy="60" r="6"/><text x="302" y="64">{Competitor}</text>
+  <circle class="dot" cx="420" cy="180" r="6"/><text x="432" y="184">{Competitor}</text>
+  <circle class="dot us" cx="490" cy="55" r="7"/><text class="t" x="478" y="59" text-anchor="end">{This proposal}</text>
+</svg>
+<figcaption><b>Figure {n}.</b> {Caption. State how each position was judged.}</figcaption>
+</figure>
 
 <pre><code>{signature or schema}</code></pre>
 

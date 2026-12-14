@@ -8,6 +8,14 @@ disable-model-invocation: true
 
 A **council** is several frontier models from different vendors answering one brief alone, then critiquing each other, so the synthesis takes each model's strongest ideas and drops the errors the others caught. You are the chair: you write the brief, start the members, read everything, decide every conflict and write the master proposal. Members never see each other's work until the review round.
 
+```mermaid
+flowchart LR
+  B[1. Brief] --> P[2. Proposals<br/>one per member, alone]
+  P --> R[3. Cross-review<br/>each reviews the others]
+  R --> S[4. Synthesis<br/>chair decides every conflict]
+  S --> D[5. Render and check<br/>6. Deliver PDF]
+```
+
 Args: the idea (required), plus optional overrides for the members, the output folder, or "no PDF".
 
 ## Members
@@ -60,11 +68,11 @@ Title `Review: <Member>`, role `review`. **While reviews run, read every proposa
 
 ## 4. Synthesis
 
-Read every review in full. Then write the master proposal by the rules in [SYNTHESIS.md](SYNTHESIS.md), starting from [template.html](template.html). Done when every conflict that any review raised has a row in the decision log, every gap any review raised has a row in the gaps appendix, and every section of the brief has a home.
+Read every review in full. Then write the master proposal by the rules in [SYNTHESIS.md](SYNTHESIS.md), starting from [template.html](template.html). Done when every conflict that any review raised has a row in the decision log, every gap any review raised has a row in the gaps appendix, every section of the brief has a home, and every section that describes a structure, a flow, a lifecycle, relationships or time has a numbered figure that the text refers to.
 
 ## 5. Render and check
 
-Run `~/.claude/skills/council/render.sh <root>/master/master-proposal.html "<Title>-Master-Proposal.pdf"`. It prints the page count and writes a contact sheet. Read the contact sheet image. Fix half-empty pages, orphaned headings and tables that break into a gap, then render again. Read two dense pages at full resolution (`render.sh` prints how). Done when no page is more than half empty except a section's last page, and the full-resolution pages read cleanly.
+Run `~/.claude/skills/council/render.sh <root>/master/master-proposal.html "<Title>-Master-Proposal.pdf"`. It prints the page count and writes a contact sheet. Read the contact sheet image. Fix half-empty pages, orphaned headings and tables that break into a gap, then render again. Read two dense pages and every page with a figure at full resolution (`render.sh` prints how). In each figure, look for text that overflows a box or crosses a border, and arrows that overlap labels. Done when no page is more than half empty except a section's last page, and the full-resolution pages and every figure read cleanly.
 
 ## 6. Deliver
 
