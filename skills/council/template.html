@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{Title} — Master Proposal</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.8in 0.9in 0.8in;
+  @bottom-center { content: counter(page); } }
+@page :first { margin: 0; }
+:root {
+  --ink: #1d1b19; --muted: #5d5850; --rule: #d9d3c7; --paper: #ffffff;
+  --accent: #7a2e1f; --accent-soft: #f6ece6; --blue: #1f4e79; --blue-soft: #e9f0f7;
+  --green: #2d5e3a; --green-soft: #e8f2ea; --amber: #8a5a00; --amber-soft: #fbf3df;
+  --code-bg: #f5f3ef;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif; font-size: 10.2pt; line-height: 1.5; }
+h1, h2, h3, h4, .sans { font-family: "Noto Sans", "Liberation Sans", Arial, sans-serif; }
+h1 { font-size: 21pt; margin: 26pt 0 6pt; color: var(--accent); letter-spacing: -0.2pt; padding-top: 10pt; border-top: 3pt solid var(--accent); break-after: avoid; }
+h1.newpage { break-before: page; margin-top: 0; }
+h1 .num { color: var(--muted); font-weight: 400; margin-right: 8pt; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 10.8pt; margin: 12pt 0 4pt; color: var(--blue); break-after: avoid; }
+h4 { font-size: 9.8pt; margin: 10pt 0 3pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5pt; break-after: avoid; }
+p { margin: 0 0 6.5pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 7pt; padding-left: 17pt; }
+li { margin-bottom: 2.5pt; }
+code, pre, .mono { font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Liberation Mono", monospace; }
+code { font-size: 8.4pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 2pt; }
+pre { font-size: 7.7pt; line-height: 1.42; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3pt;
+  padding: 7pt 9pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 9pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0 10pt; font-size: 8.6pt; line-height: 1.38; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { font-family: "Noto Sans", Arial, sans-serif; text-align: left; background: #efebe3; color: var(--ink); font-weight: 600;
+  padding: 4pt 5pt; border-bottom: 1.5px solid #bdb5a6; vertical-align: bottom; }
+td { padding: 3.5pt 5pt; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td code { font-size: 7.7pt; }
+.small { font-size: 8.6pt; color: var(--muted); }
+.lead { font-size: 11.2pt; line-height: 1.55; color: #2b2824; }
+.callout { border-left: 3.5pt solid var(--accent); background: var(--accent-soft); padding: 7pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.callout.blue { border-color: var(--blue); background: var(--blue-soft); }
+.callout.green { border-color: var(--green); background: var(--green-soft); }
+.callout.amber { border-color: var(--amber); background: var(--amber-soft); }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout .label { font-family: "Noto Sans", Arial, sans-serif; font-weight: 700; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6pt; display: block; margin-bottom: 2pt; }
+.tag { font-family: "Noto Sans", Arial, sans-serif; font-size: 6.9pt; font-weight: 700; padding: 0.5pt 4pt; border-radius: 6pt; white-space: nowrap; vertical-align: 1pt; }
+.mvp { background: var(--green-soft); color: var(--green); border: 1px solid #b7d3bd; }
+.v1 { background: var(--blue-soft); color: var(--blue); border: 1px solid #b9cde2; }
+.v2 { background: #f1eaf5; color: #5b2d73; border: 1px solid #d6c3e2; }
+.src { font-family: "Noto Sans", Arial, sans-serif; font-size: 6.9pt; font-weight: 600; color: var(--muted); border: 1px solid var(--rule); border-radius: 2pt; padding: 0 3pt; white-space: nowrap; vertical-align: 1pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 6pt 0 10pt; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; margin: 6pt 0 10pt; }
+.card { border: 1px solid var(--rule); border-radius: 4pt; padding: 7pt 9pt; break-inside: avoid; background: #fdfcfa; }
+.card h4 { margin-top: 0; color: var(--accent); }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.keep { break-inside: avoid; }
+/* Cover */
+.cover { height: 11in; width: 8.5in; padding: 1.1in 0.95in 0.8in; display: flex; flex-direction: column;
+  background: linear-gradient(160deg, #2a1713 0%, #4a2219 45%, #7a2e1f 100%); color: #f7efe6; }
+.cover .kicker { font-family: "Noto Sans", Arial, sans-serif; letter-spacing: 3pt; font-size: 9pt; text-transform: uppercase; opacity: 0.8; }
+.cover h1 { border-top: none; padding-top: 0; page-break-before: avoid; break-before: avoid; color: #fff; font-size: 40pt; line-height: 1.05; margin: 20pt 0 12pt; font-family: "Noto Serif", Georgia, serif; font-weight: 700; letter-spacing: -0.8pt; }
+.cover .sub { font-size: 14pt; line-height: 1.45; max-width: 5.6in; opacity: 0.93; }
+.cover .rule { width: 1.2in; height: 3pt; background: #e6b17e; margin: 26pt 0; }
+.cover .meta { margin-top: auto; font-family: "Noto Sans", Arial, sans-serif; font-size: 9pt; line-height: 1.6; opacity: 0.88; }
+.cover .meta b { color: #fff; }
+.cover .contrib { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; margin-top: 14pt; }
+.cover .contrib div { border-top: 1px solid rgba(255,255,255,0.35); padding-top: 6pt; font-size: 8.4pt; }
+/* TOC */
+.toc { columns: 2; column-gap: 22pt; font-family: "Noto Sans", Arial, sans-serif; font-size: 9pt; }
+.toc div { break-inside: avoid; margin-bottom: 3pt; }
+.toc .n { display: inline-block; width: 20pt; color: var(--accent); font-weight: 700; }
+/* Diagrams */
+.diagram { border: 1px solid var(--rule); border-radius: 4pt; padding: 10pt; margin: 6pt 0 12pt; background: #fbfaf7; break-inside: avoid; font-family: "Noto Sans", Arial, sans-serif; font-size: 7.8pt; }
+.diagram .row { display: flex; gap: 7pt; margin-bottom: 7pt; align-items: stretch; }
+.diagram .row:last-child { margin-bottom: 0; }
+.diagram .box { flex: 1; border: 1.2px solid #a89f90; border-radius: 3pt; padding: 5pt 6pt; background: #fff; }
+.diagram .box b { display: block; font-size: 8.3pt; margin-bottom: 1.5pt; color: var(--ink); }
+.diagram .box span { color: var(--muted); }
+.diagram .band { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.8pt; color: var(--muted); margin: 0 0 3pt; font-weight: 700; }
+.diagram .core { background: var(--accent-soft); border-color: var(--accent); }
+.diagram .data { background: var(--blue-soft); border-color: var(--blue); }
+.diagram .client { background: var(--green-soft); border-color: var(--green); }
+.diagram .arrow { text-align: center; color: var(--muted); font-size: 9pt; margin: -3pt 0 4pt; }
+.flow { display: flex; gap: 0; align-items: stretch; margin: 6pt 0 12pt; break-inside: avoid; font-family: "Noto Sans", Arial, sans-serif; }
+.flow .step { flex: 1; border: 1.2px solid #a89f90; background: #fff; padding: 6pt 6pt; font-size: 7.6pt; position: relative; }
+.flow .step + .step { border-left: none; }
+.flow .step b { display: block; color: var(--accent); font-size: 8.4pt; margin-bottom: 2pt; }
+.flow .step i { font-style: normal; color: var(--muted); display: block; font-size: 6.8pt; text-transform: uppercase; letter-spacing: 0.6pt; }
+.ladder { display: flex; gap: 5pt; margin: 6pt 0 10pt; font-family: "Noto Sans", Arial, sans-serif; break-inside: avoid; }
+.ladder div { flex: 1; padding: 6pt; font-size: 7.6pt; border-radius: 3pt; border: 1px solid var(--rule); }
+.ladder div b { display: block; font-size: 8.4pt; margin-bottom: 2pt; }
+.ladder .l1 { background: #f3f1ec; } .ladder .l2 { background: var(--green-soft); } .ladder .l3 { background: var(--blue-soft); } .ladder .l4 { background: #f7e9e5; }
+.stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
+.stat div { border-top: 3pt solid var(--accent); padding-top: 5pt; font-family: "Noto Sans", Arial, sans-serif; font-size: 8pt; color: var(--muted); }
+.stat b { display: block; font-size: 15pt; color: var(--ink); font-family: "Noto Serif", Georgia, serif; }
+.footer-note { margin-top: 18pt; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 6pt; }
+</style>
+</head>
+<body>
+<!-- Replace every {placeholder}. Delete component examples you do not use. -->
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">Master Proposal · {Kind of proposal}</div>
+  <h1>{Title}</h1>
+  <div class="sub">{One-sentence thesis.}</div>
+  <div class="rule"></div>
+  <div class="sub" style="font-size:11pt; opacity:0.85">Synthesized from {N} independent proposals and {N} cross-reviews.</div>
+  <div class="meta">
+    <div class="contrib">
+      <!-- one div per member -->
+      <div><b>{Member}</b><br>Proposal &amp; review<br>{What it was strongest on}</div>
+    </div>
+    <div style="margin-top:18pt">Synthesis: {Chair model} (chair) · Version 1.0 · {Date}</div>
+  </div>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<h1 class="newpage" style="border-top:none">Contents</h1>
+<div class="toc">
+  <div><span class="n">0</span>How this document was made</div>
+  <div><span class="n">1</span>Executive summary</div>
+  <div><span class="n">2</span>{Section}</div>
+  <div><span class="n">A</span>Decision log: conflicts and resolutions</div>
+  <div><span class="n">B</span>Gaps that no single proposal covered</div>
+  <div><span class="n">C</span>What each proposal contributed</div>
+</div>
+
+<!-- ============================== 0 ============================== -->
+<h1 class="newpage"><span class="num">0</span>How this document was made</h1>
+<p class="lead">{N} frontier models answered the same brief independently. Each model then reviewed the other proposals in full. This document merges the best parts and resolves every conflict that the reviews found.</p>
+<div class="flow">
+  <div class="step"><i>Step 1</i><b>Shared brief</b>{What the brief asked for.}</div>
+  <div class="step"><i>Step 2</i><b>{N} proposals</b>{Member (word count), ...}</div>
+  <div class="step"><i>Step 3</i><b>Cross-review</b>Each model reviewed the others: strengths, errors, disagreements and recommendations.</div>
+  <div class="step"><i>Step 4</i><b>Synthesis</b>This document. Appendix A records each conflict and its resolution.</div>
+</div>
+<p>{How much the members agreed; the notable reversal or dissent.}</p>
+<p>Source tags show where an idea came from: <span class="src">OPUS</span> <span class="src">GPT</span> <span class="src">GEMINI</span> <span class="src">REVIEW</span>. A tag means that the source proposed the idea or argued for it. It does not mean the other sources disagreed.</p>
+
+<!-- ============================== 1 ============================== -->
+<h1 class="newpage"><span class="num">1</span>Executive summary</h1>
+<p class="lead">{Thesis paragraph.}</p>
+<h2>The decisions that define the result</h2>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:34%">Decision</th><th>Summary</th><th style="width:13%">Source</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>{Decision}</b></td><td>{Summary}</td><td><span class="src">{SLUG}</span></td></tr>
+</tbody>
+</table>
+<div class="stat">
+  <div><b>{n}</b>{label}</div><div><b>{n}</b>{label}</div><div><b>{n}</b>{label}</div><div><b>{n}</b>{label}</div>
+</div>
+
+<!-- ============================== BODY ============================== -->
+<!-- Body h1s flow (no .newpage) except where the technical body starts. -->
+<h1><span class="num">2</span>{Section}</h1>
+<h2>{Subsection}</h2>
+<p>{Text} <span class="src">{SLUG}</span></p>
+
+<!-- Component examples -->
+<div class="callout"><span class="label">{Label}</span><p>{Accent callout: key idea or resolved conflict.}</p></div>
+<div class="callout blue"><span class="label">{Label}</span><p>{Neutral note.}</p></div>
+<div class="callout green"><span class="label">{Label}</span><p>{Test, drill or success criterion.}</p></div>
+<div class="callout amber"><span class="label">{Label}</span><p>{Running example, or honesty about limits.}</p></div>
+<p><b>Recorded dissent</b> <span class="src">{SLUG}</span>. {Best argument for the other side, and the trigger that would flip the decision.}</p>
+
+<p>Phase tags: <span class="tag mvp">MVP</span> <span class="tag v1">v1</span> <span class="tag v2">v2</span></p>
+
+<div class="grid2">
+  <div class="card"><h4>{Card title}</h4><p>{Card text}</p></div>
+  <div class="card"><h4>{Card title}</h4><p>{Card text}</p></div>
+</div>
+
+<div class="flow">
+  <div class="step"><i>1</i><b>{Step}</b>{Text}</div>
+  <div class="step"><i>2</i><b>{Step}</b>{Text}</div>
+</div>
+
+<div class="ladder">
+  <div class="l1"><b>1 · {Level}</b>{Text}</div><div class="l2"><b>2 · {Level}</b>{Text}</div>
+  <div class="l3"><b>3 · {Level}</b>{Text}</div><div class="l4"><b>4 · {Level}</b>{Text}</div>
+</div>
+
+<div class="diagram">
+  <div class="band">{Layer name}</div>
+  <div class="row">
+    <div class="box client"><b>{Box}</b><span>{Detail}</span></div>
+    <div class="box"><b>{Box}</b><span>{Detail}</span></div>
+  </div>
+  <div class="arrow">↓ {connection} ↓</div>
+  <div class="band">{Layer name}</div>
+  <div class="row">
+    <div class="box core"><b>{Box}</b><span>{Detail}</span></div>
+    <div class="box data"><b>{Box}</b><span>{Detail}</span></div>
+  </div>
+</div>
+
+<pre><code>{signature or schema}</code></pre>
+
+<!-- ============================== APPENDICES ============================== -->
+<h1 class="newpage"><span class="num">A</span>Decision log: conflicts and resolutions</h1>
+<table>
+<thead><tr><th style="width:15%">Topic</th><th style="width:17%">{Member}</th><th style="width:17%">{Member}</th><th style="width:17%">{Member}</th><th>Resolution</th></tr></thead>
+<tbody><tr><td>{Topic}</td><td>{Position}</td><td>{Position}</td><td>{Position}</td><td><b>{Resolution}</b></td></tr></tbody>
+</table>
+
+<h1><span class="num">B</span>Gaps that no single proposal covered</h1>
+<table>
+<thead><tr><th style="width:30%">Gap</th><th style="width:12%">Found by</th><th>Where this document addresses it</th></tr></thead>
+<tbody><tr><td>{Gap}</td><td>{Member}</td><td>§{n}</td></tr></tbody>
+</table>
+
+<h1><span class="num">C</span>What each proposal contributed</h1>
+<div class="grid3">
+  <div class="card"><h4>{Member}</h4><p><b>Strongest on:</b> {area}.</p><ul class="small"><li>{Contribution}</li></ul></div>
+</div>
+
+<div class="footer-note">Source files: {list}.</div>
+</body>
+</html>
